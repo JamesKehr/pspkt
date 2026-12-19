@@ -802,23 +802,23 @@ DA RULEZ!
     or destination for this purpose.
 
 
-[byte[]]Mac1                  – Mac Address of Source if IsPresent.Mac1 is TRUE.
-[byte[]]Mac2                  – Mac Address of Destination if IsPresent.Mac2 is TRUE.
-[uint16]EtherType             – Ethernet Type Value if IsPresent.EtherType is TRUE.
-[uint16]DSCP                  – Field in the IP header if IsPresent.DSCP is TRUE.
-[byte]TransportProtocol       – Type of Protocol (UDP – 17, TCP – 6, etc.)
-[PACKETMONITOR_IP_ADDRESS]Ip1 – Ip Address of Source if IsPresent.Ip1 is TRUE.
-[PACKETMONITOR_IP_ADDRESS]Ip2 – Ip Address of Destination if IsPresent.Ip2 is TRUE.
-[uint16]Port1                 – Source Port Number if IsPresent.Port1 is TRUE.
-[uint16]Port2                 – Destination Port Number if IsPresent.Port1 is TRUE.
-[byte]TCPFlags                – TCP Flags if IsPresent.TCPFlags is TRUE.
-[uint16]VxLanPort             – VxLanPort if IsPresent. VxLanPort is TRUE
-[uint]EncapType                     – Encapsulation type for packets. Supported Values are:
-   0x00 – No Encapsulation (Default)
-   0x01 – VxLan Encapsulation
-   0x02 – GRE(Generic Routing Encapsulation) encapsulation
-   0x04 – IP inside IP packet Encapsulation
-   0xFF – All Encapsulation supported.
+[byte[]]Mac1                  - Mac Address of Source if IsPresent.Mac1 is TRUE.
+[byte[]]Mac2                  - Mac Address of Destination if IsPresent.Mac2 is TRUE.
+[uint16]EtherType             - Ethernet Type Value if IsPresent.EtherType is TRUE.
+[uint16]DSCP                  - Field in the IP header if IsPresent.DSCP is TRUE.
+[byte]TransportProtocol       - Type of Protocol (UDP - 17, TCP - 6, etc.)
+[PACKETMONITOR_IP_ADDRESS]Ip1 - Ip Address of Source if IsPresent.Ip1 is TRUE.
+[PACKETMONITOR_IP_ADDRESS]Ip2 - Ip Address of Destination if IsPresent.Ip2 is TRUE.
+[uint16]Port1                 - Source Port Number if IsPresent.Port1 is TRUE.
+[uint16]Port2                 - Destination Port Number if IsPresent.Port1 is TRUE.
+[byte]TCPFlags                - TCP Flags if IsPresent.TCPFlags is TRUE.
+[uint16]VxLanPort             - VxLanPort if IsPresent. VxLanPort is TRUE
+[uint]EncapType                     - Encapsulation type for packets. Supported Values are:
+   0x00 - No Encapsulation (Default)
+   0x01 - VxLan Encapsulation
+   0x02 - GRE(Generic Routing Encapsulation) encapsulation
+   0x04 - IP inside IP packet Encapsulation
+   0xFF - All Encapsulation supported.
 [uint64]Packets              - Not Implemented 
 [uint64]Bytes                - Not Implemented
 

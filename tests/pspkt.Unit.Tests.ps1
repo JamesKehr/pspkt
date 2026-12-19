@@ -522,7 +522,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
         }
 
         AfterEach {
-            # Predicate state is process-wide static — always clear so tests don't bleed.
+            # Predicate state is process-wide static - always clear so tests don't bleed.
             [PacketLineFormatter]::ClearAppPredicates()
         }
 
@@ -693,7 +693,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
             $null = [DnsParser]::TryParseDns($script:dnsRespNxd,        12345, 53, [ref]$ctxResp)
             $null = [DnsParser]::TryParseDns($script:dnsQueryExampleA,  53, 12345, [ref]$ctxQuery)
             $p.Evaluate([ref]$ctxResp)  | Should -BeTrue
-            # Query is unaffected by Rcodes filter — Rcodes only consulted when Qr==1.
+            # Query is unaffected by Rcodes filter - Rcodes only consulted when Qr==1.
             $p.Evaluate([ref]$ctxQuery) | Should -BeTrue
         }
 
@@ -732,7 +732,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
         }
 
         It 'DnsAppPredicate MatchTruncated controls truncation handling' {
-            # Truncate the example query at byte 16 — name parse will hit data.Length mid-label.
+            # Truncate the example query at byte 16 - name parse will hit data.Length mid-label.
             $truncated = $script:dnsQueryExampleA[0..15]
             $ctx = [DnsContext]::new()
             $parsed = [DnsParser]::TryParseDns($truncated, 53, 12345, [ref]$ctx)
@@ -1062,7 +1062,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
 
         It 'does not begin reassembly for a truncated head (segment not fully captured)' {
             # A split handshake head whose wire payload was NOT captured in full (segmentComplete
-            # false) can't be reassembled — its own middle bytes are missing. It shows the normal
+            # false) can't be reassembled - its own middle bytes are missing. It shows the normal
             # partial parse and starts no flow.
             $fk = [TlsParser]::FlowKey('10.0.0.1', 5004, '10.0.0.2', 443)
             $line = [TlsParser]::FormatTlsSmart($script:reasmHead, $script:reasmHead.Length, $fk, [uint32]7000, $false, $false)
@@ -1082,7 +1082,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
 
         It 'ignores a retransmitted head (via continuation-first) without discarding progress' {
             # Simulates the wired order: when a flow is active, ContinueReassembly is tried first.
-            # A retransmitted head (same seq as the original head) is a pure retransmit — it must
+            # A retransmitted head (same seq as the original head) is a pure retransmit - it must
             # not restart the flow. Then the real tail completes the record.
             $fk = [TlsParser]::FlowKey('10.0.0.1', 5006, '10.0.0.2', 443)
             $null = [TlsParser]::FormatTlsSmart($script:reasmHead, $script:reasmHead.Length, $fk, [uint32]9000, $true, $true)
@@ -1341,7 +1341,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
 
         It 'renders a payload-less TCP ACK on port 443 as a plain transport segment (no HTTPS: hint)' {
             # A len-0 ACK on TCP 443<->50875 carries no TLS record. Because TLS is a parsed
-            # protocol, it must render as a plain "TCP [.], ..." transport segment — NOT
+            # protocol, it must render as a plain "TCP [.], ..." transport segment - NOT
             # "HTTPS: TCP ..." with the transport details wrapped in the app layer.
             $eth = [byte[]](0x11,0x11,0x11,0x11,0x11,0x11, 0x22,0x22,0x22,0x22,0x22,0x22, 0x08,0x00)
             $tcp = [byte[]]::new(20)
@@ -1374,7 +1374,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
             @{ port = 5986; svc = 'WinRM-S' }
         ) {
             # Every TLS-wrapped port must render a payload-less segment as plain TCP, not
-            # "<svc>: TCP ..." — consistent with the HTTPS/443 fix.
+            # "<svc>: TCP ..." - consistent with the HTTPS/443 fix.
             $eth = [byte[]](0x11,0x11,0x11,0x11,0x11,0x11, 0x22,0x22,0x22,0x22,0x22,0x22, 0x08,0x00)
             $tcp = [byte[]]::new(20)
             $tcp[0]=[byte](($port -shr 8) -band 0xff); $tcp[1]=[byte]($port -band 0xff)
@@ -1419,7 +1419,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
 
         It 'continues past a zero-length TLS record to emit later records' {
             # A zero-length ChangeCipherSpec (14 03 03 00 00) followed by a ClientHello. Both must
-            # be emitted — the record walk advances by the header size even when body length is 0.
+            # be emitted - the record walk advances by the header size even when body length is 0.
             $ccs = [byte[]](0x14,0x03,0x03,0x00,0x00)
             $multi = [byte[]]($ccs + $script:tlsCH)
             $roots = [TlsParser]::BuildTlsDetailTree($multi, $multi.Length, 443, 50000)
@@ -2579,14 +2579,14 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
             [HttpParser]::TryParseHttp($buf, $real.Length, [ref]$ctx) | Should -BeTrue
             $ctx.Host | Should -Be 'a.example.com'
             $ctx.ContentLength | Should -Be -1
-            # Unbounded (full buffer) DOES pick it up — proves the stale bytes are really there.
+            # Unbounded (full buffer) DOES pick it up - proves the stale bytes are really there.
             $ctx2 = [HttpContext]::new()
             [HttpParser]::TryParseHttp($buf, $buf.Length, [ref]$ctx2) | Should -BeTrue
             $ctx2.ContentLength | Should -Be 999
         }
 
         It 'HTTP: LooksLikeHttp respects the length bound (short payload, stale method bytes)' {
-            # 2 valid bytes then a stale "GET " — with a 2-byte bound it is not HTTP.
+            # 2 valid bytes then a stale "GET " - with a 2-byte bound it is not HTTP.
             $buf = [byte[]](0x01, 0x02) + [System.Text.Encoding]::ASCII.GetBytes('GET / HTTP/1.1')
             [HttpParser]::LooksLikeHttp($buf, 2)          | Should -BeFalse
             [HttpParser]::LooksLikeHttp($buf, $buf.Length) | Should -BeFalse   # prefix not at offset 0
@@ -2638,7 +2638,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
                 $filenameUtf16 = [System.Text.Encoding]::Unicode.GetBytes($Filename)
                 $nameLen = $filenameUtf16.Length
 
-                # Create body — 56 bytes fixed then the filename.
+                # Create body - 56 bytes fixed then the filename.
                 $createBody = [byte[]]::new(56)
                 $createBody[0] = 57; $createBody[1] = 0       # StructureSize = 57
                 $nameOffset = 64 + 56                         # absolute from header start
@@ -2911,7 +2911,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
             $null = [Smb2Parser]::TryParseSmb2Header($script:smbCreateReq, 12345, 445, [ref]$ctxReq)
             $p.Evaluate([ref]$ctxReq) | Should -BeTrue
 
-            $p.Commands = @(8)  # Read — breaks the AND
+            $p.Commands = @(8)  # Read - breaks the AND
             $p.Evaluate([ref]$ctxReq) | Should -BeFalse
         }
 
@@ -4053,7 +4053,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
                 $packet = [byte[]]::new(42)
                 # Ethernet: zero MACs, EtherType 0x0800 (IPv4)
                 $packet[12] = 0x08; $packet[13] = 0x00
-                # IPv4 header — Version=4, IHL=5
+                # IPv4 header - Version=4, IHL=5
                 $packet[14] = 0x45
                 # Total length = 28 (IP header + ICMP), bytes 16-17 big-endian
                 $packet[16] = 0x00; $packet[17] = 0x1C
@@ -4069,7 +4069,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
                 return [PSPacketData]::new(
                     $packet,
                     [uint32]$packet.Length,   # dataSize
-                    [uint32]200,              # metadataOffset (past end → metadata branch skipped)
+                    [uint32]200,              # metadataOffset (past end -> metadata branch skipped)
                     [uint32]0,                # packetOffset
                     [uint32]$packet.Length,   # packetLength
                     [uint32]0, [uint32]0)
@@ -4385,7 +4385,7 @@ Describe 'pspkt module exports and command behavior' -Tag 'Unit' -Skip:(-not (Te
         It 'Get-PspktVMMacList throws when the Hyper-V module is not installed' -Skip:($null -ne (Get-Command Get-VMNetworkAdapter -ErrorAction SilentlyContinue)) {
             # Skipped on Hyper-V-enabled hosts (most dev boxes). The Skip:
             # predicate inverts so this only runs where Get-VMNetworkAdapter
-            # is absent — exactly the scenario the helper's pre-check is
+            # is absent - exactly the scenario the helper's pre-check is
             # designed to flag.
             { & $script:vmMod { Get-PspktVMMacList -VMName 'AnyName' } } |
                 Should -Throw -ExpectedMessage "*Hyper-V PowerShell module is not installed*"
@@ -6247,7 +6247,7 @@ Describe 'BoxyBox TUI render engine' -Tag 'Unit' {
 
     Context 'AnsiText cell width (wcwidth)' {
         BeforeAll {
-            $script:cjk    = [char]::ConvertFromUtf32(0x4E2D) + [char]::ConvertFromUtf32(0x6587)  # 中文, 2 wide glyphs
+            $script:cjk    = [char]::ConvertFromUtf32(0x4E2D) + [char]::ConvertFromUtf32(0x6587)  # U+4E2D U+6587, 2 wide glyphs
             $script:emoji  = [char]::ConvertFromUtf32(0x1F600)                                    # grinning face (surrogate pair)
             $script:combo  = 'e' + [char]0x0301                                                   # e + combining acute
         }
@@ -6363,28 +6363,28 @@ Describe 'BoxyBox TUI render engine' -Tag 'Unit' {
             $opts = [System.Collections.Generic.List[string]]@('(R)esume')
             $bar = [BoxyBox.MenuBar]::Build($opts, 30, [BoxyBox.MenuBar+Cap]::Terminal)
             [BoxyBox.AnsiText]::VisibleLength($bar) | Should -Be 30
-            [int]$bar[0]  | Should -Be ([int][char]0x2558)  # ╘
-            [int]$bar[-1] | Should -Be ([int][char]0x255b)  # ╛
+            [int]$bar[0]  | Should -Be ([int][char]0x2558)  # U+2558
+            [int]$bar[-1] | Should -Be ([int][char]0x255b)  # U+255B
         }
         It 'uses mid caps for the divider style' {
             $bar = [BoxyBox.MenuBar]::Build([System.Collections.Generic.List[string]]::new(), 10, [BoxyBox.MenuBar+Cap]::Mid)
-            [int]$bar[0]  | Should -Be ([int][char]0x255e)  # ╞
-            [int]$bar[-1] | Should -Be ([int][char]0x2561)  # ╡
+            [int]$bar[0]  | Should -Be ([int][char]0x255e)  # U+255E
+            [int]$bar[-1] | Should -Be ([int][char]0x2561)  # U+2561
         }
         It 'uses single-line caps and rule for the TerminalSingle style' {
             $opts = [System.Collections.Generic.List[string]]@('[X]Go')
             $bar = [BoxyBox.MenuBar]::Build($opts, 30, [BoxyBox.MenuBar+Cap]::TerminalSingle)
             [BoxyBox.AnsiText]::VisibleLength($bar) | Should -Be 30
-            [int]$bar[0]  | Should -Be ([int][char]0x2514)  # └
-            [int]$bar[-1] | Should -Be ([int][char]0x2518)  # ┘
-            $bar.Contains([char]0x2500) | Should -BeTrue    # single-line rule ─
-            $bar.Contains([char]0x2550) | Should -BeFalse   # no double-line rule ═
+            [int]$bar[0]  | Should -Be ([int][char]0x2514)  # U+2514
+            [int]$bar[-1] | Should -Be ([int][char]0x2518)  # U+2518
+            $bar.Contains([char]0x2500) | Should -BeTrue    # single-line rule U+2500
+            $bar.Contains([char]0x2550) | Should -BeFalse   # no double-line rule U+2550
         }
         It 'drops options that would overflow the width' {
             $opts = [System.Collections.Generic.List[string]]@('AAAAAAAA', 'BBBBBBBB', 'CCCCCCCC')
             $bar = [BoxyBox.MenuBar]::Build($opts, 16, [BoxyBox.MenuBar+Cap]::Terminal)
             [BoxyBox.AnsiText]::VisibleLength($bar) | Should -Be 16
-            # 16 wide: 2 caps + 14 inner. "══AAAAAAAA" = 10 fits; adding "══BBBBBBBB" (10) => 20 > 14, dropped.
+            # 16 wide: 2 caps + 14 inner. "==AAAAAAAA" = 10 fits; adding "==BBBBBBBB" (10) => 20 > 14, dropped.
             $bar.Contains('AAAAAAAA') | Should -BeTrue
             $bar.Contains('BBBBBBBB') | Should -BeFalse
         }
@@ -6704,8 +6704,8 @@ Describe 'BoxyBox TUI render engine' -Tag 'Unit' {
             $rows.Count | Should -Be 4
             $rows[0].Display.TrimStart().StartsWith('-IPv4') | Should -BeTrue
             # Default: no tree connectors.
-            $rows[1].Display.Contains([char]0x251c) | Should -BeFalse   # no ├
-            $rows[2].Display.Contains([char]0x2514) | Should -BeFalse   # no └
+            $rows[1].Display.Contains([char]0x251c) | Should -BeFalse   # no U+251C
+            $rows[2].Display.Contains([char]0x2514) | Should -BeFalse   # no U+2514
             # Leaf text is aligned so the +/- marker slot sits immediately left of the text:
             # depth-1 indent (4) + one marker-slot space + text.
             [BoxyBox.AnsiText]::StripAnsi($rows[1].Display) | Should -Be '     Src'   # 5 spaces + text
@@ -6723,8 +6723,8 @@ Describe 'BoxyBox TUI render engine' -Tag 'Unit' {
             $null = $ipv4.AddLeaf('Src'); $null = $ipv4.AddLeaf('Dst')
             $null = $roots.Add($ipv4)
             $rows = [BoxyBox.TreeFlattener]::Flatten($roots)
-            $rows[1].Display.Contains([char]0x251c) | Should -BeTrue    # ├ (mid child)
-            $rows[2].Display.Contains([char]0x2514) | Should -BeTrue    # └ (last child)
+            $rows[1].Display.Contains([char]0x251c) | Should -BeTrue    # U+251C (mid child)
+            $rows[2].Display.Contains([char]0x2514) | Should -BeTrue    # U+2514 (last child)
         }
         It 'collapsed nodes hide their children and show +' {
             $roots = [System.Collections.Generic.List[BoxyBox.TreeNode]]::new()
@@ -6804,8 +6804,8 @@ Describe 'BoxyBox TUI render engine' -Tag 'Unit' {
             $db.Box.MenuStyle | Should -Be ([BoxyBox.MenuBar+Cap]::TerminalSingle)
             $db.SetTree((New-SampleTree))
             $bottom = [BoxyBox.AnsiText]::StripAnsi($db.Render($script:on, $script:off)[-1])
-            [int]$bottom[0]  | Should -Be ([int][char]0x2514)   # └
-            [int]$bottom[-1] | Should -Be ([int][char]0x2518)   # ┘
+            [int]$bottom[0]  | Should -Be ([int][char]0x2514)   # U+2514
+            [int]$bottom[-1] | Should -Be ([int][char]0x2518)   # U+2518
             $bottom.Contains([char]0x2550) | Should -BeFalse    # no double-line rule
         }
         It 'GetAllText returns the whole tree even when collapsed and larger than the viewport' {
@@ -7133,7 +7133,7 @@ Describe 'BoxyBox TUI render engine' -Tag 'Unit' {
                 $data = $meta + $pkt
                 return [PSPacketData]::new($data, [uint32]$data.Length, [uint32]0, [uint32]40, [uint32]$pkt.Length, [uint32]0, [uint32]0)
             }
-            # Large response for "longexamplename.example.com" (A 1.2.3.4) — grows the scratch.
+            # Large response for "longexamplename.example.com" (A 1.2.3.4) - grows the scratch.
             $bigName = [System.Collections.Generic.List[byte]]::new()
             $bigName.AddRange([byte[]](0x11,0x22, 0x81,0x80, 0,1, 0,1, 0,0, 0,0))
             $bigName.Add(15); 'longexamplename'.ToCharArray() | ForEach-Object { $bigName.Add([byte][char]$_) }
@@ -7142,7 +7142,7 @@ Describe 'BoxyBox TUI render engine' -Tag 'Unit' {
             $bigName.Add(0); $bigName.AddRange([byte[]](0,1, 0,1))
             $bigName.AddRange([byte[]](0xc0,0x0c, 0,1, 0,1, 0,0,0,60, 0,4, 1,2,3,4))
             $bigPd = New-TcpDnsPd ([byte[]]$bigName.ToArray())
-            # Small query for "a.io" — shorter than the scratch's grown length.
+            # Small query for "a.io" - shorter than the scratch's grown length.
             $smallName = [System.Collections.Generic.List[byte]]::new()
             $smallName.AddRange([byte[]](0x33,0x44, 0x01,0x00, 0,1, 0,0, 0,0, 0,0))
             $smallName.Add(1); $smallName.Add([byte][char]'a')
@@ -7167,7 +7167,7 @@ Describe 'BoxyBox TUI render engine' -Tag 'Unit' {
         It 'bounds a CNAME-only response to the DNS message so no stale-tail record is parsed' {
             # A valid response whose single (AnCount=1) answer is a CNAME ends right after that
             # record. ExtractFirstAnswer records the CNAME and keeps walking for a following
-            # A/AAAA — so it must stop at the DNS message length, not the (over-sized reused)
+            # A/AAAA - so it must stop at the DNS message length, not the (over-sized reused)
             # buffer length, or it mis-parses a prior packet's stale bytes as a bogus record.
             function script:New-TcpDnsPd2([byte[]]$dnsBytes) {
                 $eth = [byte[]](0x7c,0x1e,0x52,0x97,0xb1,0x46, 0x68,0xbf,0x6c,0x64,0xf6,0x00, 0x08,0x00)
@@ -7204,7 +7204,7 @@ Describe 'BoxyBox TUI render engine' -Tag 'Unit' {
             } finally {
                 Set-PspktDetailLevel -Level 1
             }
-            # Clean CNAME line ending exactly at "b." — a stale-tail mis-parse would append a
+            # Clean CNAME line ending exactly at "b." - a stale-tail mis-parse would append a
             # bogus record after it, so the (trimmed) line must terminate at the CNAME target.
             $cnOut | Should -Match 'DNS: 0x5566 1/0/0 a\. CNAME b\.'
             $cnOut.TrimEnd() | Should -Match 'CNAME b\.$'
@@ -8488,6 +8488,43 @@ Describe 'pspkt test prechecks' -Tag 'Precheck' {
     It 'has module and test files present' {
         Test-Path -LiteralPath $script:modulePath | Should -BeTrue
         Test-Path -LiteralPath (Join-Path $PSScriptRoot 'Invoke-Tests.ps1') | Should -BeTrue
+    }
+
+    It 'keeps BOM-less PowerShell sources ASCII-only' {
+        # Windows PowerShell 5.1 reads a BOM-less script as the ANSI code page, so any
+        # non-ASCII byte silently changes meaning there. Use [char]0xNNNN in strings.
+        # Tracked plus untracked non-ignored files only, so gitignored scratch files are never scanned.
+        $repositoryRoot = Split-Path -Parent $PSScriptRoot
+        if ($null -eq (Get-Command -Name git -CommandType Application -ErrorAction SilentlyContinue)) {
+            Set-ItResult -Skipped -Because 'git is not available to enumerate tracked and untracked non-ignored sources'
+            return
+        }
+        $sources = @(& git -C $repositoryRoot -c core.quotepath=off ls-files -co --exclude-standard -- '*.ps1' '*.psm1' '*.psd1' 2>$null)
+        if ($LASTEXITCODE -ne 0) {
+            Set-ItResult -Skipped -Because "git ls-files failed (exit $LASTEXITCODE); $repositoryRoot is not a usable git work tree"
+            return
+        }
+        $latin1 = [Text.Encoding]::GetEncoding(28591)
+        $offenders = [Collections.Generic.List[string]]::new()
+        foreach ($relativePath in $sources) {
+            $fullPath = Join-Path $repositoryRoot $relativePath
+            if (-not [IO.File]::Exists($fullPath)) {
+                $offenders.Add(('{0}: listed by git but not readable' -f $relativePath))
+                continue
+            }
+            $bytes = [IO.File]::ReadAllBytes($fullPath)
+            $hasUtf8Bom = $bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF
+            $hasUtf16Bom = $bytes.Length -ge 2 -and (($bytes[0] -eq 0xFF -and $bytes[1] -eq 0xFE) -or ($bytes[0] -eq 0xFE -and $bytes[1] -eq 0xFF))
+            if ($hasUtf8Bom -or $hasUtf16Bom) { continue }
+            $text = $latin1.GetString($bytes)
+            $match = [regex]::Match($text, '[^\x00-\x7F]')
+            if ($match.Success) {
+                $line = 1 + ([regex]::Matches($text.Substring(0, $match.Index), "`n")).Count
+                $offenders.Add(('{0}:{1}' -f $relativePath, $line))
+            }
+        }
+        $sources.Count | Should -BeGreaterThan 0
+        ($offenders -join [Environment]::NewLine) | Should -BeNullOrEmpty
     }
 
     It 'ships the exact Analysis Help definition' {

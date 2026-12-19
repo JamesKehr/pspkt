@@ -461,7 +461,7 @@ $script:Smb2CommandNameToNumber = @{
 }
 
 # Common NT status codes most useful as SMB2 filter values. Names match
-# Smb2Parser.StatusNames; full list is too long for the resolver — users can
+# Smb2Parser.StatusNames; full list is too long for the resolver - users can
 # always pass hex (0xC0000022) or integer values for codes not listed here.
 $script:Smb2StatusNameToCode = @{
     'SUCCESS'                = 0x00000000
@@ -591,7 +591,7 @@ function Resolve-PspktSmb2Status {
     throw "Unknown SMB2 status '$Value'. Use a class name (Success, Informational, Warning, Error), a status name (ACCESS_DENIED, NO_SUCH_FILE, OBJECT_NAME_NOT_FOUND, LOGON_FAILURE, SHARING_VIOLATION, BAD_NETWORK_NAME, NETWORK_ACCESS_DENIED, ...), or an integer / hex value."
 }
 
-# ICMPv6 type names — short and long forms accepted, case-insensitive on input.
+# ICMPv6 type names - short and long forms accepted, case-insensitive on input.
 # Sources: RFC 4443 (core), RFC 4861 (NDP), RFC 2710 (MLD).
 $script:Icmpv6TypeNameToNumber = @{
     'DestinationUnreachable'   = 1
@@ -720,8 +720,8 @@ filter (meaning "no constraint") OR equal to the target value.
 
 Pktmon's kernel-side filters OR-combine across the filter list, so as long as
 one filter would let the target through, the auto-imply is redundant. When no
-filter covers the target — for example combining -ARP (EtherType=ARP only)
-with -Icmpv6Type (needs IPv6 ICMPv6) — the auto-imply must fire so the
+filter covers the target - for example combining -ARP (EtherType=ARP only)
+with -Icmpv6Type (needs IPv6 ICMPv6) - the auto-imply must fire so the
 predicate has packets to evaluate.
 
 .PARAMETER Filters
@@ -770,10 +770,10 @@ function Test-PspktQuickFilterCoverage {
 
     foreach ($f in $Filters) {
         if ($null -eq $f) { continue }
-        # Coverage relation: T ⊆ F. A filter F covers target T if every T-packet
+        # Coverage relation: T subset of F. A filter F covers target T if every T-packet
         # satisfies F's constraints. So when F constrains an axis but T leaves
         # it open (= "any"), F EXCLUDES most T-packets and therefore does NOT
-        # cover T — the early-skip below catches that case via the
+        # cover T - the early-skip below catches that case via the
         # `$expectedX -eq <unset>` clause. When both F and T constrain an axis,
         # they must agree.
         if ($f.EtherType -ne 0 -and ($expectedEt -eq 0 -or $f.EtherType -ne $expectedEt)) {
@@ -799,7 +799,7 @@ VMs that are powered off, saved, or paused.
 Used by Start-Pspkt to AND-combine each vmNIC MAC with every quick / app-
 imply filter when -VM / -VMName is supplied. The Hyper-V cmdlets used
 here read MACs directly from the VM configuration (not from pktmon), so
-the lookup succeeds regardless of the VM's power state — Off, Saved,
+the lookup succeeds regardless of the VM's power state - Off, Saved,
 Paused, Running, or Starting all work.
 
 Layered fallbacks are attempted in order until one returns adapters:
@@ -809,7 +809,7 @@ Layered fallbacks are attempted in order until one returns adapters:
        the canonical Hyper-V usage: Get-VM Foo | Get-VMNetworkAdapter |
        ForEach-Object MacAddress)
     3. <vmObject>.NetworkAdapters                              (last resort
-       — read the property directly off the VM object)
+       - read the property directly off the VM object)
 
 When -VMName is supplied the function first resolves the name to a VM
 object via Get-VM so fallbacks 2 and 3 are available.
@@ -821,7 +821,7 @@ useless all-zeroes filter. If no usable MAC remains, Start-Pspkt setup
 fails instead of starting an unscoped capture.
 
 If the Hyper-V PowerShell module is not installed on the host the function
-throws — pspkt cannot scope to a VM that the host cannot enumerate.
+throws - pspkt cannot scope to a VM that the host cannot enumerate.
 
 When neither -VM nor -VMName is supplied the function returns an empty
 array.
@@ -884,7 +884,7 @@ function Get-PspktVMMacList {
         }
     }
 
-    # Fallback chain. Each step is independent — we stop on the first one
+    # Fallback chain. Each step is independent - we stop on the first one
     # that yields adapters (even adapters with all-zero MACs count: those
     # still tell us "the VM has a vmNIC, the MAC just isn't allocated").
     $adapters = $null
@@ -942,7 +942,7 @@ Returns a new pspktFilter that is a deep copy of the supplied filter.
 Used by Start-Pspkt to expand quick / app-imply filters across each VM-NIC
 MAC when -VM / -VMName is active. Pktmon filters OR-combine across the
 session's filter list, so AND-combining the VM MAC scope with a quick
-filter's protocol scope must happen inside a single filter object — which
+filter's protocol scope must happen inside a single filter object - which
 in turn means we need a clone per (filter, MAC) pair instead of mutating the
 original.
 
@@ -2143,7 +2143,7 @@ Maximum visible width (columns) of each wrapped line.
 Maximum number of lines to return.
 
 .OUTPUTS
-System.String[] — the wrapped lines.
+System.String[] - the wrapped lines.
 #>
 function Split-PspktWarningText {
     [CmdletBinding()]
@@ -2223,7 +2223,7 @@ The base BufferSizeMultiplier ("the currently defined buffer size") to scale.
 The PspktBufferLevel that determines the scale factor.
 
 .OUTPUTS
-System.UInt16 — the effective buffer-size multiplier.
+System.UInt16 - the effective buffer-size multiplier.
 #>
 function Get-PspktBufferLevelMultiplier {
     [CmdletBinding()]
@@ -2270,7 +2270,7 @@ The quick-filter tag (e.g. 'DNS-Ping'). Empty/whitespace becomes 'all'.
 The timestamp to embed. Defaults to the current local time.
 
 .OUTPUTS
-System.String — the generated file name (no directory).
+System.String - the generated file name (no directory).
 #>
 function New-PspktCaptureFileName {
     [CmdletBinding()]
@@ -2445,7 +2445,7 @@ function Invoke-PspktAnalysisLoop {
     $liveRegion = [BoxyBox.ScreenRegion]::new($areaTop, 1, $boxWidth, $areaHeight)
 
     # Focus layout: Text Box (~40%, min 5 content lines) + Details Box (~60%). The Text box's
-    # bottom menu bar (Mid caps ╞══╡) doubles as the shared divider; the Details box omits
+    # bottom menu bar (Mid caps +==+) doubles as the shared divider; the Details box omits
     # its own top border and sits flush beneath it so the two boxes merge on one line.
     # Split the box area so the two focus boxes ALWAYS sum to exactly $areaHeight (the diff
     # buffer covers $areaHeight rows; a layout taller than that would drop the bottom rows).
@@ -2462,7 +2462,7 @@ function Invoke-PspktAnalysisLoop {
     $detailsHeight   = $detailContent + 1  # content + menu (no top border)
 
     $textFocusBox = [BoxyBox.Box]::new($boxWidth, $textFocusHeight)
-    $textFocusBox.MenuStyle = [BoxyBox.MenuBar+Cap]::Mid   # ╞══╡ shared divider line
+    $textFocusBox.MenuStyle = [BoxyBox.MenuBar+Cap]::Mid   # +==+ shared divider line
     $textFocusBox.MenuOptions = [BoxyBox.MenuRenderer]::BuildAuto($focusMenuDef, $boxWidth)
     $textFocusRegion = [BoxyBox.ScreenRegion]::new($areaTop, 1, $boxWidth, $textFocusHeight)
     $detailsBox = [BoxyBox.DetailsBox]::new($boxWidth, $detailsHeight, $false)   # no top border
@@ -3206,7 +3206,7 @@ function Invoke-PspktAnalysisLoop {
                 # matching BuildFrame's flicker-free overwrite strategy.
                 $statusLine = "$ESC[1;1H" + $status.PadRight($boxWidth)
 
-                # Compose the entire repaint — status row, box frame, and any overlays — into a
+                # Compose the entire repaint - status row, box frame, and any overlays - into a
                 # single string, then present it inside one DEC 2026 synchronized-output
                 # transaction so a supporting terminal shows the whole frame atomically (no
                 # tearing / border flicker). Overlays are appended on top of the base frame.
@@ -3237,10 +3237,10 @@ function Invoke-PspktAnalysisLoop {
                 }
 
                 # Runtime warning panel: a bottom box expanded just enough to fit the (yellow)
-                # warning text. Its top is a ╞══╡ divider (Mid caps) instead of a standalone
-                # ┌──┐ top border, so it merges seamlessly into the Text Box walls above (same
+                # warning text. Its top is a +==+ divider (Mid caps) instead of a standalone
+                # +--+ top border, so it merges seamlessly into the Text Box walls above (same
                 # seam the focus Details box uses); the box below the divider has no top border
-                # and a ╘══╛ terminal cap as its bottom. Drawn on top of the base frame; when it
+                # and a +==+ terminal cap as its bottom. Drawn on top of the base frame; when it
                 # expires the next normal frame repaints over the region (collapse).
                 $warnActive = $warnShouldShow
                 if ($warnActive) {
@@ -3249,10 +3249,10 @@ function Invoke-PspktAnalysisLoop {
                     $panelTop = $areaTop + $areaHeight - $panelHeight
                     if ($panelTop -lt $areaTop) { $panelTop = $areaTop }
                     $emptyMenu = [System.Collections.Generic.List[string]]::new()
-                    $divider = [BoxyBox.MenuBar]::Build($emptyMenu, $boxWidth, [BoxyBox.MenuBar+Cap]::Mid)   # ╞══╡
+                    $divider = [BoxyBox.MenuBar]::Build($emptyMenu, $boxWidth, [BoxyBox.MenuBar+Cap]::Mid)   # +==+
                     $warnBox = [BoxyBox.Box]::new($boxWidth, $wrapped.Count + 1)
                     $warnBox.ShowTopBorder = $false
-                    $warnBox.MenuStyle = [BoxyBox.MenuBar+Cap]::TerminalSingle   # └──┘ single-line bottom
+                    $warnBox.MenuStyle = [BoxyBox.MenuBar+Cap]::TerminalSingle   # +--+ single-line bottom
                     $warnBox.MenuOptions = $emptyMenu
                     $warnLines = [System.Collections.Generic.List[string]]::new()
                     foreach ($wl in $wrapped) { $null = $warnLines.Add(" $ESC[93m$wl$ESC[0m") }   # bright yellow
@@ -3551,7 +3551,7 @@ Recent (post-perf) behavior:
   enqueues into a lock-free SPSC ring buffer; the consumer is a single PS loop that drains the ring and writes a
   batched colored string to the console.
 * Packet byte[] arrays are pooled when no file writer is attached (zero-allocation receive on the callback thread).
-* The pcapng writer always runs in async mode on a dedicated writer thread — file I/O never blocks the pktmon
+* The pcapng writer always runs in async mode on a dedicated writer thread - file I/O never blocks the pktmon
   callback. -FlushDisk only controls whether the writer flushes after every batch (durability) or only at stop
   (throughput).
 * -FileSize + -NumFiles together enable pcapng file rotation (foo.001.pcapng -> foo.002.pcapng -> ... -> wrap).
@@ -3562,7 +3562,7 @@ Quick filters (-DNS, -SMB, -Ping, etc.) create one or more pktmon capture filter
 with -IPAddress, the IP is AND-merged into every quick filter (so `-DNS -i 1.1.1.1` becomes "DNS to/from 1.1.1.1"
 rather than "DNS OR 1.1.1.1"). With -VM/-VMName, every quick filter and every application-layer auto-imply
 filter is also AND-combined with each vmNIC MAC (one filter per quick-filter x vmNIC pair) so all capture is
-constrained to the VM's network data path — for example `pspkt -VM <vm> -SmbCommand Create` only matches SMB
+constrained to the VM's network data path - for example `pspkt -VM <vm> -SmbCommand Create` only matches SMB
 packets traversing the VM's vmNICs. When -VM/-VMName is used alone (no quick filter, no app-layer predicate),
 a standalone MAC filter per vmNIC is added so all VM traffic is captured.
 
@@ -3611,21 +3611,21 @@ Stream-level packet truncation in bytes. 0 (default) means derive from PacketSiz
 
 .PARAMETER PollingIntervalMs
 Upper bound (in ms) on the consumer wait when no packets are available. Range 10-5000, default 50.
-With AutoResetEvent signaling from the producer, the consumer wakes immediately on the first packet — this value
+With AutoResetEvent signaling from the producer, the consumer wakes immediately on the first packet - this value
 is now a timeout safety net, not the steady-state polling interval.
 
 .PARAMETER ParsingLevel
 Display detail level. Alias: -pl.
-* Minimal — single-line port/protocol summary
-* Default — packet header summary (link/network/transport/app)
-* Detailed — multi-line per-layer breakdown
-* Analysis — Detailed plus blank line between packets
+* Minimal - single-line port/protocol summary
+* Default - packet header summary (link/network/transport/app)
+* Detailed - multi-line per-layer breakdown
+* Analysis - Detailed plus blank line between packets
 
 .PARAMETER Component
 Components to capture from. Alias: -comp.
-* 'All' (default) — all NIC, protocol, and driver components
-* 'NICs' — NIC components only
-* Comma-separated numeric IDs (e.g. -comp 1,5,33) — specific component IDs
+* 'All' (default) - all NIC, protocol, and driver components
+* 'NICs' - NIC components only
+* Comma-separated numeric IDs (e.g. -comp 1,5,33) - specific component IDs
 
 .PARAMETER VM
 Hyper-V VM object (from Get-VM) whose virtual network data path should be captured. Overrides -Component.
@@ -3815,7 +3815,7 @@ drop truncated packets so partial-match false negatives don't surprise the user.
 .PARAMETER TlsSni
 Application-layer display filter (Detailed+). Regex pattern(s) matched case-insensitively against the
 ClientHello SNI. Multiple values are OR-combined. Implies the `-HTTPS` quick filter (TCP 443) when no
-other TCP quick filter is set. SNI filtering only matches ClientHello records — non-ClientHello traffic
+other TCP quick filter is set. SNI filtering only matches ClientHello records - non-ClientHello traffic
 is rejected. See wiki/Application-Filters-TLS.md.
 
 .PARAMETER TlsVersion
@@ -3927,7 +3927,7 @@ Default is to drop truncated packets so a partial-match false negative isn't sil
 .PARAMETER IcmpType
 Application-layer display filter (Detailed+). IPv4 ICMP type filter. Accepts ICMP4_TYPE names
 (full 'ICMP4_ECHO_REQUEST' or short 'EchoRequest'), integers (0-255), or hex strings (0x08).
-Multiple values are OR-combined. Implicitly v4-only — IPv6 packets are rejected unless -Icmpv6Type
+Multiple values are OR-combined. Implicitly v4-only - IPv6 packets are rejected unless -Icmpv6Type
 or -Icmpv6NdpTarget is also set. Non-ICMP packets are unaffected by the predicate.
 See wiki/Application-Filters-ICMP.md.
 
@@ -3936,7 +3936,7 @@ Application-layer display filter (Detailed+). ICMPv6 type filter. Accepts names
 ('NeighborSolicitation'/'NS', 'NeighborAdvertisement'/'NA', 'RouterSolicitation'/'RS',
 'RouterAdvertisement'/'RA', 'Redirect', 'EchoRequest', 'EchoReply', 'DestinationUnreachable',
 'PacketTooBig', 'TimeExceeded', 'ParameterProblem', 'MulticastListenerQuery', ...), integers, or
-hex strings. Multiple values are OR-combined. Implicitly v6-only — IPv4 packets are rejected
+hex strings. Multiple values are OR-combined. Implicitly v6-only - IPv4 packets are rejected
 unless -IcmpType is also set. Non-ICMP packets are unaffected.
 
 .PARAMETER Icmpv6NdpTarget
@@ -3948,7 +3948,7 @@ Advertisement (136) packets. Multiple values are OR-combined. Rejects every non-
 .PARAMETER NoWarning
 Suppresses non-fatal setup warnings such as the -ParsingLevel / -PacketSize auto-bumps triggered by
 application-layer filters, the "VM vmNIC has no MAC" skip notice, and the "ignoring non-numeric component
-value" notice. Does NOT suppress operational warnings about pcapng data loss or writer errors — those
+value" notice. Does NOT suppress operational warnings about pcapng data loss or writer errors - those
 indicate actual data loss and always fire. For full suppression of every Write-Warning use the standard
 PowerShell -WarningAction SilentlyContinue.
 
@@ -4104,7 +4104,7 @@ function Start-Pspkt {
         [switch]
         $Timestamp,
 
-        # Quick filters — switch parameters that auto-create common capture filters.
+        # Quick filters - switch parameters that auto-create common capture filters.
         [Parameter(Mandatory = $false)]
         [switch]
         $ARP,
@@ -4204,7 +4204,7 @@ function Start-Pspkt {
         [switch]
         $Ping6,
 
-        # Pause control — enables 'p' to pause / 'r' to resume during capture.
+        # Pause control - enables 'p' to pause / 'r' to resume during capture.
         [Parameter(Mandatory = $false)]
         [switch]
         $Pause,
@@ -4289,7 +4289,7 @@ function Start-Pspkt {
         [string]
         $WriteEtl,
 
-        # Dump the list of NIC components and exit — wrapper for Get-PspktComponent -NIC.
+        # Dump the list of NIC components and exit - wrapper for Get-PspktComponent -NIC.
         # Outputs a table of just Id and Name. No capture is started.
         [Parameter(Mandatory = $false)]
         [Alias('D')]
@@ -4465,8 +4465,8 @@ function Start-Pspkt {
         [string[]]
         $SmbCommand,
 
-        # Direction restriction. 'Request' = client→server only, 'Response' =
-        # server→client only, 'Any' (default) = either.
+        # Direction restriction. 'Request' = client->server only, 'Response' =
+        # server->client only, 'Any' (default) = either.
         [Parameter(Mandatory = $false)]
         [ValidateSet('Any', 'Request', 'Response')]
         [string]
@@ -4514,7 +4514,7 @@ function Start-Pspkt {
 
         # IPv4 ICMP type filter. Accepts ICMP4_TYPE names (full 'ICMP4_ECHO_REQUEST'
         # or short 'EchoRequest'), integers (0-255), or hex strings. Multiple values
-        # are OR-combined. Implicitly v4-only — IPv6 packets are rejected unless
+        # are OR-combined. Implicitly v4-only - IPv6 packets are rejected unless
         # -Icmpv6Type or -Icmpv6NdpTarget is also set.
         [Parameter(Mandatory = $false)]
         [string[]]
@@ -4525,7 +4525,7 @@ function Start-Pspkt {
         # 'RouterAdvertisement'/'RA', 'Redirect', 'EchoRequest', 'EchoReply',
         # 'DestinationUnreachable', 'PacketTooBig', 'TimeExceeded',
         # 'ParameterProblem', 'MulticastListenerQuery', ...), integers, or hex
-        # strings. Multiple values are OR-combined. Implicitly v6-only — IPv4
+        # strings. Multiple values are OR-combined. Implicitly v6-only - IPv4
         # packets are rejected unless -IcmpType is also set.
         [Parameter(Mandatory = $false)]
         [string[]]
@@ -4611,7 +4611,7 @@ function Start-Pspkt {
 
         # ICMP packets are small (typical < 100 bytes), so no -PacketSize bump
         # is needed even when -Icmpv6NdpTarget extracts the 16-byte target
-        # address — it always fits in the default capture.
+        # address - it always fits in the default capture.
         $icmpV4PredicateActive = $PSBoundParameters.ContainsKey('IcmpType')
         $icmpV6PredicateActive = $PSBoundParameters.ContainsKey('Icmpv6Type') -or
                                  $PSBoundParameters.ContainsKey('Icmpv6NdpTarget')
@@ -4634,7 +4634,7 @@ function Start-Pspkt {
 
         if ($dnsPredicateActive) {
             # Auto-bump PacketSize to a value that comfortably holds a complete DNS
-            # message. -PacketSize 0 (full packet) is left alone — user already opted
+            # message. -PacketSize 0 (full packet) is left alone - user already opted
             # in to maximum payload. Below the floor, bump to 1500 and warn.
             $dnsPacketSizeFloor = 1500
             if ($PacketSize -ne 0 -and $PacketSize -lt $dnsPacketSizeFloor) {
@@ -4649,7 +4649,7 @@ function Start-Pspkt {
         if ($tlsPredicateActive) {
             # ClientHello with extensions (ALPN, SNI, signature_algorithms, key_share,
             # supported_versions, ...) routinely exceeds 1500 bytes on modern stacks
-            # — bump higher than DNS so SNI parsing doesn't silently fail on long
+            # - bump higher than DNS so SNI parsing doesn't silently fail on long
             # extension blocks. -PacketSize 0 (full packet) is preserved.
             $tlsPacketSizeFloor = 2048
             if ($PacketSize -ne 0 -and $PacketSize -lt $tlsPacketSizeFloor) {
@@ -4663,7 +4663,7 @@ function Start-Pspkt {
 
         if ($httpPredicateActive) {
             # HTTP requests with large cookies, bearer tokens, or many headers
-            # routinely exceed 1500 bytes — bump to 2048 so the Host: /
+            # routinely exceed 1500 bytes - bump to 2048 so the Host: /
             # Content-Type: / Content-Length: headers are reliably reachable.
             # -PacketSize 0 (full packet) is preserved.
             $httpPacketSizeFloor = 2048
@@ -4679,7 +4679,7 @@ function Start-Pspkt {
         if ($dhcpPredicateActive) {
             # DHCPv4 minimum is 240 (BOOTP fixed) + 4 (magic) = 244 bytes, plus
             # options. Option-53 (message type) is typically among the first few
-            # options so 590 is enough for the common case — matching the existing
+            # options so 590 is enough for the common case - matching the existing
             # -DHCP quick-filter auto-bump. Bumping further would be wasteful for
             # the typical DHCPv4 packet (~340 bytes on the wire).
             # -PacketSize 0 (full packet) is preserved.
@@ -4950,7 +4950,7 @@ function Start-Pspkt {
 
         # Auto-imply SMB2 (TCP 445) for SMB2 predicates unless covered. Unlike
         # the built-in -SMB switch (which adds TCP 445 + Kerberos 88), the
-        # auto-imply only adds TCP 445 — Kerberos packets wouldn't match an
+        # auto-imply only adds TCP 445 - Kerberos packets wouldn't match an
         # SMB2 predicate anyway.
         if ($smbPredicateActive -and -not (Test-PspktQuickFilterCoverage -Filters $quickFilters -TransportProtocol 'TCP' -Port 445)) {
             $null = $quickFilters.Add((New-PspktFilter -Name 'QF-SMB2-AUTO' -TransportProtocol 'TCP' -Port1 445))
@@ -5035,8 +5035,8 @@ function Start-Pspkt {
         # Analysis mode does just-in-time full parsing of the selected packet in its Details
         # box, so it needs more than the 128-byte default. Bump PacketSize to a 1600-byte floor
         # unless the user already asked for more, or for full packets (-PacketSize 0). 1600 (not
-        # 1500) so a full standard-MTU Ethernet frame — 1514 bytes for a 1500-byte IP packet, up
-        # to 1518 with a VLAN tag — is captured in full, which cross-segment TLS reassembly
+        # 1500) so a full standard-MTU Ethernet frame - 1514 bytes for a 1500-byte IP packet, up
+        # to 1518 with a VLAN tag - is captured in full, which cross-segment TLS reassembly
         # requires (a truncated MSS segment can't be reassembled).
         if ($ParsingLevel -eq [PspktParsingLevel]::Analysis -and $Session.PacketSize -ne 0 -and $Session.PacketSize -lt 1600) {
             $previousAnalysisSize = $Session.PacketSize
@@ -5543,12 +5543,12 @@ function Start-Pspkt {
         # [Console]::Write, bypassing PowerShell's normal output pipeline. That
         # bypass means the packet line's Unicode characters (component prefix
         # arrows, box-drawing, etc.) are encoded using [Console]::OutputEncoding
-        # — which on many Windows Powershell 5.1 hosts defaults to a legacy OEM
+        # - which on many Windows Powershell 5.1 hosts defaults to a legacy OEM
         # codepage that can't represent those characters, causing them to print
         # as '?' or vanish. Force UTF-8 for the duration of the capture and
         # restore the previous encoding in the finally block below. Wrapped in
         # try/catch because the setter throws when stdout is redirected/piped
-        # (no console to reconfigure) — in that case leave encoding untouched.
+        # (no console to reconfigure) - in that case leave encoding untouched.
         $originalOutputEncoding = $null
         try {
             $originalOutputEncoding = [Console]::OutputEncoding
@@ -5563,7 +5563,7 @@ function Start-Pspkt {
         }
 
         # All setup warnings have now been collected (when Analysis). Restore the real
-        # Write-Warning so the capture loop and cleanup warn to the console normally — this
+        # Write-Warning so the capture loop and cleanup warn to the console normally - this
         # runs on every branch (Analysis, standard real-time, ETL), so the proxy never leaks
         # past setup even when -pl Analysis is combined with a non-TUI path like -WriteEtl.
         if ($analysisWarningCapture) { Remove-Item -Path function:Write-Warning -ErrorAction SilentlyContinue }
@@ -5750,7 +5750,7 @@ function Start-Pspkt {
 
                             if ($result.TriggerAction -eq 2) {
                                 if ($stopDelayMs -gt 0 -and -not $stopDelayActive) {
-                                    # Stop trigger fired with -StopDelay set — keep capturing.
+                                    # Stop trigger fired with -StopDelay set - keep capturing.
                                     # Disable further stop triggers in C# so the same packet
                                     # type doesn't restart the deadline; pause triggers stay.
                                     [PacketLineFormatter]::SetDropTriggers(
@@ -5765,13 +5765,13 @@ function Start-Pspkt {
                                     $stopDelayActive = $true
                                     Write-Host "Stop trigger fired; continuing capture for $stopDelayMs ms before stopping..." -ForegroundColor Yellow
                                 } elseif (-not $stopDelayActive) {
-                                    # No StopDelay — original behavior, stop immediately.
+                                    # No StopDelay - original behavior, stop immediately.
                                     $stopRequested = $true
                                 }
                                 # If $stopDelayActive is already true, ignore further stop triggers
                                 # (the deadline check below will end the capture when it expires).
                             } elseif ($result.TriggerAction -eq 1 -and -not $paused) {
-                                # Pause trigger fired — drain remaining and enter pause.
+                                # Pause trigger fired - drain remaining and enter pause.
                                 $paused = $true
                                 $drainCount = $Session.DrainAllRawPackets()
                                 if ($drainCount -gt 0) {
@@ -5795,12 +5795,12 @@ function Start-Pspkt {
                         [PktMonApi]::ReturnPacketBuffers($stream.PacketBuffer, $pktCount)
                     }
                 } else {
-                    # No packets available — wait for the producer to signal or timeout.
+                    # No packets available - wait for the producer to signal or timeout.
                     # This eliminates the fixed PollingIntervalMs latency floor and idle CPU usage.
                     $null = [PktMonApi]::WaitForPackets($PollingIntervalMs)
                 }
 
-                # StopDelay deadline check — runs every iteration regardless of packet count
+                # StopDelay deadline check - runs every iteration regardless of packet count
                 # so an idle delay-period still terminates promptly.
                 if ($stopDelayActive -and $stopDelayWatch.ElapsedMilliseconds -ge $stopDelayMs) {
                     $stopRequested = $true
@@ -5825,7 +5825,7 @@ function Start-Pspkt {
 
             $null = pktmon stop 2>$null
 
-            # We don't need the pspkt session for ETL mode — tear it down.
+            # We don't need the pspkt session for ETL mode - tear it down.
             Stop-Pspkt -Session $Session -Teardown
 
             Write-Host "Starting ETL capture: $etlPath" -ForegroundColor Cyan
@@ -6375,8 +6375,8 @@ function Format-PspktFilterTree {
         $groupName = $groupKeys[$gi]
         $entries   = $Tree[$groupName]
         $isLastGroup = ($gi -eq $groupKeys.Count - 1)
-        $groupPrefix = if ($isLastGroup) { [char]0x2514 } else { [char]0x251C }  # └ or ├
-        $groupLine   = if ($isLastGroup) { ' ' } else { [char]0x2502 }           # │ or space
+        $groupPrefix = if ($isLastGroup) { [char]0x2514 } else { [char]0x251C }  # U+2514 or U+251C
+        $groupLine   = if ($isLastGroup) { ' ' } else { [char]0x2502 }           # U+2502 or space
 
         $null = $lines.Add("  $groupPrefix$([char]0x2500)$([char]0x2500) $groupName")
 
@@ -6725,7 +6725,7 @@ the predicate parameters are listed as child nodes. Parameter types and
 switch aliases are resolved from the live Start-Pspkt definition, so the
 output always reflects the current parameter set.
 
-This is a discovery / help tool — it does not modify any session state.
+This is a discovery / help tool - it does not modify any session state.
 
 .PARAMETER Protocol
 Optional filter to show only a specific protocol family. Accepts one or
@@ -6785,10 +6785,10 @@ Displays every Start-Pspkt parameter in a tree view, grouped by function and qui
 .DESCRIPTION
 Get-PspktParameterTree is an expanded version of Get-PspktQuickFilter: it shows a "General
 Parameters" section (session, buffer, display, save, scope, triggers, file output, and
-diagnostics parameters — each with its short type, alias, brief description, and parameter-set
+diagnostics parameters - each with its short type, alias, brief description, and parameter-set
 annotation) followed by the full quick-filter / application-layer-predicate tree (shared with
 Get-PspktQuickFilter). Parameters are enumerated from the live Start-Pspkt definition, so every
-current parameter is shown — any unrecognized parameter falls into an 'Other' group rather than
+current parameter is shown - any unrecognized parameter falls into an 'Other' group rather than
 being dropped. This is a discovery / help tool; it does not modify session state.
 
 .PARAMETER Protocol

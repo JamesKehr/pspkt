@@ -135,7 +135,7 @@ function Format-DhcpSegment {
     if ($null -ne $msgType -and $script:DhcpMessageTypes.ContainsKey([int]$msgType)) {
         $msgName = $script:DhcpMessageTypes[[int]$msgType]
     } else {
-        # Options truncated — infer direction from op field.
+        # Options truncated - infer direction from op field.
         if ($op -eq 1) { $msgName = 'REQUEST*' }
         elseif ($op -eq 2) { $msgName = 'REPLY*' }
         else { $msgName = "op $op" }

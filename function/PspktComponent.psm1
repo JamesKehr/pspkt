@@ -258,7 +258,7 @@ function Get-PspktComponent {
                     $comp.VMName = "$($vmObj.Name)"
                     # Set VMMacAddress on vmNIC components (those whose Name matches the VM).
                     # Non-vmNIC data-path components (vmSwitch, VMS ExtMp, ptNIC) get the VM
-                    # name but not a MAC — they're not the MAC source.
+                    # name but not a MAC - they're not the MAC source.
                     if ($comp.Name -eq $vmObj.Name -and $vmMacs.Count -gt 0) {
                         # Each vmNIC component's own MAC from pktmon; fall back to first Hyper-V MAC.
                         $compMacStr = "$($comp.MacAddress)"
@@ -558,7 +558,7 @@ AND-combined with the VM's MAC addresses.
 
 Accepts pspktComponent objects from the pipeline. When piped components contain
 vmNIC objects (components with a non-zero MAC address), VM scoping is automatically
-set on the session from the vmNIC data — no need to specify -VMName separately.
+set on the session from the vmNIC data - no need to specify -VMName separately.
 
 .PARAMETER Session
 Session that receives the component.

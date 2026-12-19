@@ -736,7 +736,7 @@ $tamperedSchema = Copy-FoundationValue -Value $schemaDocument
 $tamperedSchema.types[1].typeId = $tamperedSchema.types[0].typeId
 $schemaTamperReasons.Add([Pspkt.Certification.SchemaBootstrap]::Evaluate('schema-against-meta', (Get-PspktCanonicalJsonBytes -Value $tamperedSchema), $metaBytes).Reason)
 $tamperedSchema = Copy-FoundationValue -Value $schemaDocument
-$tamperedSchema.types[0].name = 'Fóundation'
+$tamperedSchema.types[0].name = ('F' + [char]0xF3 + 'undation')
 $schemaTamperReasons.Add([Pspkt.Certification.SchemaBootstrap]::Evaluate('schema-against-meta', (Get-PspktCanonicalJsonBytes -Value $tamperedSchema), $metaBytes).Reason)
 $namedType = @($schemaDocument.types | Where-Object { $_.production -eq 'Named' -and @($_.fields).Count -ge 2 })[0]
 $tamperedSchema = Copy-FoundationValue -Value $schemaDocument

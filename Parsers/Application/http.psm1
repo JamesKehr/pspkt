@@ -207,7 +207,7 @@ function Format-TlsSegment {
         $versionStr = $script:TlsVersions[[int]$version]
     }
 
-    # Handshake record — parse handshake type.
+    # Handshake record - parse handshake type.
     if ($contentType -eq 22 -and $data.Count -ge 6) {
         $hsType = [int]$data[5]
         $hsName = "Handshake"
@@ -335,7 +335,7 @@ function Format-TlsDetailed {
         }
         $null = $parts.Add("TLS Handshake: $hsName; ver: $versionStr; len: $recordLen")
 
-        # ClientHello — show SNI and supported versions.
+        # ClientHello - show SNI and supported versions.
         if ($hsType -eq 1) {
             $sni = Get-TlsSni -Data $data
             if ($null -ne $sni) {

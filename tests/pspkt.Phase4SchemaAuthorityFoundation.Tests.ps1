@@ -1449,7 +1449,7 @@ Describe 'Phase 4 schema authority Foundation catalog' -Tag 'Precheck' {
             $functionAst = @($validatorAst.FindAll({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name }, $true))[0]
             Invoke-Expression $functionAst.Extent.Text
         }
-        $paths = @("café.txt","tab`tname.txt",'quote"name.txt',"line`nbreak.txt",'normal..segment.txt')
+        $paths = @("caf$([char]0xE9).txt","tab`tname.txt",'quote"name.txt',"line`nbreak.txt",'normal..segment.txt')
         $bytes = [Collections.Generic.List[byte]]::new()
         foreach ($path in $paths) {
             $bytes.AddRange([Text.UTF8Encoding]::new($false,$true).GetBytes($path))
@@ -2204,7 +2204,7 @@ internal static class DetachedProcessFixture
         New-FoundationBaselineRepository -LiteralPath $productionRoot
         [IO.File]::AppendAllText((Join-Path $productionRoot 'README.md'), "`nM13 non-owned dirty prestate probe.`n", [Text.UTF8Encoding]::new($false))
         [IO.File]::WriteAllText((Join-Path $productionRoot 'm13-untracked-probe.txt'), 'retained', [Text.UTF8Encoding]::new($false))
-        $adversarialNames = @('café.txt','normal..segment.txt')
+        $adversarialNames = @(('caf' + [char]0xE9 + '.txt'),'normal..segment.txt')
         foreach ($name in $adversarialNames) {
             [IO.File]::WriteAllText((Join-Path $productionRoot $name), $name, [Text.UTF8Encoding]::new($false))
         }

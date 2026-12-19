@@ -13,6 +13,7 @@ This module must remain compatible with **Windows PowerShell 5.1**. Avoid PS 7+-
 - No pipeline chain operators (`&&`, `||`)
 - No `clean {}` block in functions
 - Use `[type]::new()` constructors (supported since 5.0), but not `[type]::new` as a method reference
+- Keep BOM-less `.ps1`/`.psm1`/`.psd1` files ASCII-only: Windows PowerShell 5.1 reads them as the ANSI code page. Write non-ASCII string values as `[char]0xNNNN`; the Precheck test `keeps BOM-less PowerShell sources ASCII-only` enforces this
 
 ## Architecture
 

@@ -28,7 +28,7 @@ BeforeAll {
     $script:ModuleRoot = Split-Path -Parent $PSScriptRoot
     Import-Module (Join-Path $script:ModuleRoot 'pspkt.psm1') -Force -ErrorAction Stop
 
-    # Producer scriptblock — mimics the native pktmon callback on a single thread: rent a pooled
+    # Producer scriptblock - mimics the native pktmon callback on a single thread: rent a pooled
     # buffer, stamp it with the sequence number + two derived check bytes, and run the real
     # DispatchCapturedPacket ownership orchestration. Runs in its own runspace.
     $script:ProducerScript = {
@@ -59,7 +59,7 @@ BeforeAll {
         }
     }
 
-    # Consumer scriptblock — mimics the Start-Pspkt console loop: drain the console ring, validate
+    # Consumer scriptblock - mimics the Start-Pspkt console loop: drain the console ring, validate
     # each packet's payload against its embedded seq (detecting torn reads and duplicate delivery),
     # then release the buffers. Runs in its own runspace.
     $script:ConsumerScript = {
@@ -319,7 +319,7 @@ Describe 'Buffer pooling concurrency (file capture)' -Tag 'Concurrency' {
     }
 
     It 'survives the writer stopping mid-capture with no double-free and no corruption' {
-        # Stop the async writer while the producer is still delivering — the shutdown race the
+        # Stop the async writer while the producer is still delivering - the shutdown race the
         # rubber-duck flagged (packets in flight when the file writer stops). The safety-critical
         # properties (no double-free, no corruption) must hold; a small, bounded number of buffers
         # in flight at the moment of Stop may not return to the pool (they are GC-reclaimed with the
