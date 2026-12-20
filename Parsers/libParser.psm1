@@ -386,7 +386,7 @@ function Test-PspktParserColorProfile {
         $scheme = Import-PowerShellDataFile -Path $profilePath
         $profilesToTest = @(@{ Name = $Name; Scheme = $scheme })
     } else {
-        # No argument — show all available profiles.
+        # No argument - show all available profiles.
         $profilesToTest = @()
         $profileFiles = Get-ChildItem -Path $script:ProfilesDir -Filter '*.psd1' | Sort-Object Name
         foreach ($pf in $profileFiles) {
@@ -746,7 +746,7 @@ function Format-NetworkSegment {
         $nextHeader = $RawPacketData[$ipv6Offset + 6]
 
         if ($nextHeader -eq 58) {
-            # ICMPv6 — check NDP and echo.
+            # ICMPv6 - check NDP and echo.
             if (Test-NdpPacket -RawPacketData $RawPacketData -IPv6Offset $ipv6Offset) {
                 $ndpStr = Format-NdpSegment -RawPacketData $RawPacketData -IPv6Offset $ipv6Offset
                 return [PacketFormatter]::FormatNetworkOnly("$src > $dst`: $ndpStr", $lc)
@@ -931,7 +931,7 @@ function Format-ComponentPrefix {
         $compName = $entry.Name
         $parentId = $entry.ParentId
     } elseif ($compId -ne 0 -and -not $script:ComponentMisses.ContainsKey($compId) -and -not $script:ComponentRefreshLocked) {
-        # Component not in map — refresh from pktmonapi and pktmon.exe.
+        # Component not in map - refresh from pktmonapi and pktmon.exe.
         # Locked during active capture to prevent stalling the consumer thread.
         try {
             $expectedComponentModulePath = [System.IO.Path]::GetFullPath(
@@ -943,7 +943,7 @@ function Format-ComponentPrefix {
             $components = & $componentModule { Get-PspktComponent }
             Register-PspktComponentMap -Components $components
         } catch {
-            # Silently ignore — map stays as-is.
+            # Silently ignore - map stays as-is.
         }
         # If still not found, try raw pktmon JSON which may have sub-components by SecondaryId.
         if (-not $script:ComponentMap.ContainsKey($compId)) {
@@ -1346,7 +1346,7 @@ function Format-PacketLine {
             $Packet.RawPacketData)
     }
 
-    # --- Slow path: Detailed mode (level >= 1) — keep existing PS logic ---
+    # --- Slow path: Detailed mode (level >= 1) - keep existing PS logic ---
 
     # Inline timestamp logic for performance.
     $ts = ''

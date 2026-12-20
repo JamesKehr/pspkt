@@ -1202,12 +1202,12 @@ enum PKTMON_FILTER_FLAGS {
 }
 
 <#
-[uint]EncapType                     – Encapsulation type for packets. Supported Values are:
-   0x00 – No Encapsulation (Default)
-   0x01 – VxLan Encapsulation
-   0x02 – GRE(Generic Routing Encapsulation) encapsulation
-   0x04 – IP inside IP packet Encapsulation
-   0xFF – All Encapsulation supported.
+[uint]EncapType                     - Encapsulation type for packets. Supported Values are:
+   0x00 - No Encapsulation (Default)
+   0x01 - VxLan Encapsulation
+   0x02 - GRE(Generic Routing Encapsulation) encapsulation
+   0x04 - IP inside IP packet Encapsulation
+   0xFF - All Encapsulation supported.
 #>
 [Flags()]
 #enum PKTMON_FILTER_ENCAPTYPE : uint {

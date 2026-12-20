@@ -402,7 +402,7 @@ function Format-DnsDetailed {
         }
     }
 
-    # Parse answer RRs — collapse CNAME chains and group IPs.
+    # Parse answer RRs - collapse CNAME chains and group IPs.
     $rawAnswers = [System.Collections.ArrayList]::new()
     for ($i = 0; $i -lt $anCount; $i++) {
         if ($pos -ge $data.Count) { break }
@@ -417,7 +417,7 @@ function Format-DnsDetailed {
     foreach ($rr in $rawAnswers) {
         if ($null -eq $rr.Text) { continue }
         if ($rr.RType -eq 5) {
-            # CNAME — keep only the first.
+            # CNAME - keep only the first.
             $cnameCount++
             if ($cnameCount -eq 1) { $firstCname = $rr.Text }
         } else {
@@ -451,7 +451,7 @@ function Format-DnsDetailed {
         $pos += $rr.BytesRead
     }
 
-    # Build output — only include sections with data.
+    # Build output - only include sections with data.
     $parts = [System.Collections.ArrayList]::new()
     $null = $parts.Add("$prefix [$flagStr] - Id: $txIdHex")
     if ($queries.Count -gt 0) {

@@ -1,4 +1,4 @@
-# BoxyBox Phase 1 demo — renders a static box with sample packet lines to the console
+# BoxyBox Phase 1 demo - renders a static box with sample packet lines to the console
 # using the fixed-region renderer. Demonstrates left/right justification and truncation.
 #
 # Usage: pwsh -File .\TUI\BoxyBox\demo-phase1.ps1

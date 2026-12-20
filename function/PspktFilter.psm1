@@ -49,7 +49,7 @@ function Resolve-PspktEnumValue {
             } catch {}
         }
 
-        # try numeric string — PS LanguagePrimitives handles decimal and 0x hex
+        # try numeric string - PS LanguagePrimitives handles decimal and 0x hex
         try {
             $numeric = [System.Management.Automation.LanguagePrimitives]::ConvertTo($Value, [int])
             return [Enum]::ToObject($EnumType, $numeric)
@@ -503,7 +503,7 @@ Adds a filter to a session.
 Attaches one or more pspktFilter objects to a pspktSession. Accepts either a
 pre-built filter via -Filter (pipeline-bindable) or one or more quick-filter
 switches (-DNS, -SMB, -ARP, etc.) that auto-create the corresponding capture
-filters — the same ones Start-Pspkt generates.
+filters - the same ones Start-Pspkt generates.
 
 When the session has VM scoping set (VMName/VMMacAddresses), all added filters
 are automatically AND-combined with each vmNIC MAC.
